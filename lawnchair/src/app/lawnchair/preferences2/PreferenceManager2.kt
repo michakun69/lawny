@@ -514,7 +514,7 @@ class PreferenceManager2 private constructor(private val context: Context) : Pre
 
     val enableTaskbarOnPhone = preference(
         key = booleanPreferencesKey("enable_taskbar_on_phone"),
-        defaultValue = false,
+        defaultValue = false, // unused: taskbar is permanently removed
         onSet = {
             reloadHelper.reloadGrid()
             reloadHelper.reloadTaskbar()

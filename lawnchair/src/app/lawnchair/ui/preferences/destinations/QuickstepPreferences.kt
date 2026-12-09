@@ -115,16 +115,6 @@ fun QuickstepPreferences(
             }
         }
 
-        if (Utilities.ATLEAST_S_V2) {
-            PreferenceGroup(
-                heading = stringResource(id = R.string.taskbar_label),
-            ) {
-                SwitchPreference(
-                    adapter = prefs2.enableTaskbarOnPhone.getAdapter(),
-                    label = stringResource(id = R.string.enable_taskbar_experimental),
-                )
-            }
-        }
     }
 }
 

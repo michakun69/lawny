@@ -46,7 +46,7 @@ public class LauncherRootView extends InsettableFrameLayout {
         mActivity = StatefulActivity.fromContext(context);
         mSysUiScrim = new SysUiScrim(this);
         PreferenceManager2 prefs2 = PreferenceManager2.getInstance(getContext());
-        mEnableTaskbarOnPhone = PreferenceExtensionsKt.firstBlocking(prefs2.getEnableTaskbarOnPhone());
+        mEnableTaskbarOnPhone = false; // taskbar permanently removed
     }
 
     private void handleSystemWindowInsets(Rect insets) {

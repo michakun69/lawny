@@ -521,7 +521,7 @@ public class TaskbarManager {
     }
 
     private boolean isTaskbarPresent(DeviceProfile deviceProfile) {
-        return FLAG_HIDE_NAVBAR_WINDOW || deviceProfile.isTaskbarPresent;
+        return false; // taskbar permanently removed
     }
 
     public void onRotationProposal(int rotation, boolean isValid) {
