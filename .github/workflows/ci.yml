@@ -29,6 +29,8 @@ on:
 jobs:
   build-debug-apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +60,15 @@ jobs:
         with:
           name: Lawnchair-no-taskbar
           path: build/outputs/apk/**/*.apk
+      - name: Publish APK as a release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          APK=$(find build/outputs/apk -name '*.apk' | head -1)
+          cp "$APK" Lawnchair-no-taskbar.apk
+          gh release create "apk-${{ github.run_id }}" Lawnchair-no-taskbar.apk -R "${{ github.repository }}" \
+            --title "Lawnchair (no taskbar) ${{ github.run_id }}" --notes "Android 14 build, taskbar removed." 
 
   check-style:
     runs-on: ubuntu-latest
